@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+.header-links {
+    position: relative;
+}
+
+.header-links::after {
+    position: absolute;
+    content: "";
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform ease-out 400ms;
+}
+
+.header-links:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.white::after{
+    background-color: white;
+}
+.light-gray::after{
+    background-color: #ffffffb2;
+}
+.lightest-gray::after{
+    background-color: #ffffff66;
+}
+
+
+html::-webkit-scrollbar {
+    width: 5px;
+}
+html::-webkit-scrollbar-track {
+    background-color: #031335;
+}
+html::-webkit-scrollbar-thumb {
+    background-color: #0357ee;
+    border-radius: 3px;
+}
+
+/* .curve::before {
+    content: "";
+    display: block;
+    position: absolute;
+    border-radius: 100% 50%;
+    width: 55%;
+    height: 60%;
+    background-color: #031335;
+    transform: translate(118%, 85%);
+    z-index: -1;
+}
+
+.curve::after {
+    content: "";
+    display: block;
+    position: absolute;
+    border-radius: 50% 100%;
+    width: 55%;
+    height: 60%;
+    background-color: #031335;
+    transform: translate(-31%, -79%);
+    z-index: -1;
+} */
+
+.section2-h2 {
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px #2563eb; /* Tailwind’s blue-600 */
+}
+
+.scroller-inner {
+    animation: scroll 64s linear infinite;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+circle[data-animation="testimony-circle"] {
+  animation: drawCircle 9s ease-out;
+}
+
+@keyframes drawCircle {
+  from {
+    stroke-dashoffset: 251.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Keyframe for the pop-in effect */
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Add a reusable class that triggers the animation */
+.pop-in {
+  animation: popIn 0.4s ease-out forwards;
+}
+
+
+/* Keyframe for the scale up + shake then scale down effect */
+@keyframes scaleUpShake {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.1) rotate(-25deg); /* scale up a bit */
+  }
+  50% {
+    transform: scale(1.2) rotate(25deg); /* stay scaled while shaking */
+  }
+  80% {
+    transform: scale(1.1) rotate(-10deg); /* last shake */
+  }
+  100% {
+    transform: scale(1) rotate(0deg); /* return to normal size */
+  }
+}
+
+/* Add a reusable class that triggers the animation */
+.company-logo:hover {
+  animation: scaleUpShake 0.4s ease-in forwards;
+}
+
+.curve{
+    border-bottom-left-radius: 100% 5%;
+    border-bottom-right-radius: 100% 5%;
+}
